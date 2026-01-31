@@ -1,80 +1,75 @@
 "use client";
 
 import Link from "next/link";
-import { Address } from "@scaffold-ui/components";
-import type { NextPage } from "next";
-import { hardhat } from "viem/chains";
-import { useAccount } from "wagmi";
-import { BugAntIcon, MagnifyingGlassIcon } from "@heroicons/react/24/outline";
-import { useTargetNetwork } from "~~/hooks/scaffold-eth";
+import Image from "next/image";
+import { motion } from "framer-motion";
 
-const Home: NextPage = () => {
-  const { address: connectedAddress } = useAccount();
-  const { targetNetwork } = useTargetNetwork();
-
+export default function WelcomePage() {
   return (
-    <>
-      <div className="flex items-center flex-col grow pt-10">
-        <div className="px-5">
-          <h1 className="text-center">
-            <span className="block text-2xl mb-2">Welcome to</span>
-            <span className="block text-4xl font-bold">Scaffold-ETH 2</span>
-          </h1>
-          <div className="flex justify-center items-center space-x-2 flex-col">
-            <p className="my-2 font-medium">Connected Address:</p>
-            <Address
-              address={connectedAddress}
-              chain={targetNetwork}
-              blockExplorerAddressLink={
-                targetNetwork.id === hardhat.id ? `/blockexplorer/address/${connectedAddress}` : undefined
-              }
-            />
+    <div className="min-h-screen flex flex-col items-center justify-between bg-base-100 p-6">
+      
+      {/* ESPACIADOR SUPERIOR PARA CENTRAR EL CONTENIDO */}
+      <div className="flex-grow flex flex-col items-center justify-center">
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          className="text-center space-y-8 max-w-2xl"
+        >
+          {/* Logo Centrado y Animado */}
+          <div className="flex justify-center">
+            <motion.div 
+              whileHover={{ scale: 1.05 }}
+              className="relative w-48 h-48 drop-shadow-2xl"
+            >
+              <Image 
+                src="/logo-upta.png" 
+                alt="Logo UPT Aragua"
+                fill
+                className="object-contain"
+                priority
+              />
+            </motion.div>
           </div>
-          <p className="text-center text-lg">
-            Get started by editing{" "}
-            <code className="italic bg-base-300 text-base font-bold max-w-full break-words break-all inline-block">
-              packages/nextjs/app/page.tsx
-            </code>
-          </p>
-          <p className="text-center text-lg">
-            Edit your smart contract{" "}
-            <code className="italic bg-base-300 text-base font-bold max-w-full break-words break-all inline-block">
-              YourContract.sol
-            </code>{" "}
-            in{" "}
-            <code className="italic bg-base-300 text-base font-bold max-w-full break-words break-all inline-block">
-              packages/hardhat/contracts
-            </code>
-          </p>
-        </div>
 
-        <div className="grow bg-base-300 w-full mt-16 px-8 py-12">
-          <div className="flex justify-center items-center gap-12 flex-col md:flex-row">
-            <div className="flex flex-col bg-base-100 px-10 py-10 text-center items-center max-w-xs rounded-3xl">
-              <BugAntIcon className="h-8 w-8 fill-secondary" />
-              <p>
-                Tinker with your smart contract using the{" "}
-                <Link href="/debug" passHref className="link">
-                  Debug Contracts
-                </Link>{" "}
-                tab.
-              </p>
-            </div>
-            <div className="flex flex-col bg-base-100 px-10 py-10 text-center items-center max-w-xs rounded-3xl">
-              <MagnifyingGlassIcon className="h-8 w-8 fill-secondary" />
-              <p>
-                Explore your local transactions with the{" "}
-                <Link href="/blockexplorer" passHref className="link">
-                  Block Explorer
-                </Link>{" "}
-                tab.
-              </p>
+          <div className="space-y-2">
+            <h1 className="text-4xl font-black text-primary uppercase tracking-tight">
+              Sistema de Control de Estudios
+            </h1>
+            <p className="text-xl opacity-70 italic font-light">
+              Cursos de Extensión Universitaria
+            </p>
+          </div>
+
+          <div className="flex flex-col gap-4 items-center pt-4">
+            {/* BOTÓN ENTRAR AL SISTEMA */}
+            <Link href="/menus" className="btn btn-primary btn-lg px-12 rounded-full shadow-lg hover:shadow-primary/30 transition-all">
+              Entrar al Sistema
+            </Link>
+            
+            {/* BOTÓN PRÓXIMAMENTE COMPRA $UPTA */}
+            <button className="btn btn-outline btn-warning border-2 opacity-70 cursor-not-allowed rounded-full px-8">
+              🪙 Próximamente: Compra de $UPTA
+            </button>
+            
+            <div className="badge badge-outline badge-success gap-2 py-3 px-4 mt-2">
+              <span className="w-2 h-2 rounded-full bg-success animate-pulse"></span>
+              Certificación Blockchain Activa
             </div>
           </div>
-        </div>
+        </motion.div>
       </div>
-    </>
-  );
-};
 
-export default Home;
+      {/* PIE DE PÁGINA (Footer solicitado) */}
+      <footer className="w-full text-center py-6 mt-8 border-t border-base-300 space-y-1">
+        <p className="text-base-content/50 text-xs font-medium tracking-widest uppercase">
+          Realizado por: <span className="text-primary font-bold">Andrys Rojas</span>
+        </p>
+        <p className="text-base-content/40 text-[10px] font-bold uppercase tracking-[0.2em]">
+          UPT Aragua — <span className="italic">Sede La Victoria</span>
+        </p>
+      </footer>
+      
+    </div>
+  );
+}
